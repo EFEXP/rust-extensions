@@ -90,14 +90,14 @@ fn test_create_task() {
 
     let (ctx, rx) = create_ttrpc_context();
     let mut request = Request::new();
-    request.set_service("containerd.task.v2.Task".to_owned());
+    request.set_service("containerd.task.v3.Task".to_owned());
     request.set_method("Create".to_owned());
     request.set_payload(buf);
     request.set_timeout_nano(10000);
     request.set_metadata(ttrpc::context::to_pb(ctx.metadata.clone()));
 
     let task = create_task(Arc::new(FakeServer::new()));
-    let create = task.get("/containerd.task.v2.Task/Create").unwrap();
+    let create = task.get("/containerd.task.v3.Task/Create").unwrap();
     create.handler(ctx, request).unwrap();
 
     let (header, msg) = rx.recv().unwrap();
@@ -131,14 +131,14 @@ fn test_delete_task() {
 
     let (ctx, rx) = create_ttrpc_context();
     let mut request = Request::new();
-    request.set_service("containerd.task.v2.Task".to_owned());
+    request.set_service("containerd.task.v3.Task".to_owned());
     request.set_method("Delete".to_owned());
     request.set_payload(buf);
     request.set_timeout_nano(10000);
     request.set_metadata(ttrpc::context::to_pb(ctx.metadata.clone()));
 
     let task = create_task(Arc::new(FakeServer::new()));
-    let delete = task.get("/containerd.task.v2.Task/Delete").unwrap();
+    let delete = task.get("/containerd.task.v3.Task/Delete").unwrap();
     delete.handler(ctx, request).unwrap();
 
     let (header, msg) = rx.recv().unwrap();
